@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agricultural Guide Welcome Page</title>
+    <style>
+      :root { color-scheme: light; }
+      html, body { height: 100%; margin: 0; }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background: linear-gradient(180deg,#0f9d7f 0%, #12b886 45%, #e6ffcc 100%); color: #fff; }
+      .wrap { min-height: 100%; display: flex; flex-direction: column; }
+      header { padding: 14px 18px; display:flex; align-items:center; justify-content:space-between; }
+      .brand { display:flex; align-items:center; gap:10px; font-weight: 800; letter-spacing:.2px; }
+      .brand .logo { width: 32px; height: 32px; border-radius: 8px; background: #fff3; display:flex; align-items:center; justify-content:center; box-shadow: inset 0 0 0 1px #fff2; }
+      main { flex:1; display:flex; align-items:center; justify-content:center; padding: 24px; text-align:center; }
+      h1 { font-size: clamp(24px, 4vw, 44px); margin: 0 0 10px; text-shadow: 0 2px 8px rgba(0,0,0,.15); }
+      p.lead { max-width: 680px; margin: 0 auto 20px; color: #f0fff0; opacity:.95; }
+      .cta { display:inline-flex; align-items:center; gap:10px; background:#065f46; color:#fff; padding: 12px 18px; border:0; border-radius: 999px; font-weight:700; box-shadow: 0 10px 24px rgba(0,0,0,.2); cursor:pointer; }
+      .cta:active { transform: translateY(1px); }
+      footer { padding: 20px 18px; background: #0b8d74; color:#eafff3; }
+      .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden>🌱</div>
+          <div>SasyaYojana</div>
+        </div>
+        <button class="cta" id="startJourney" type="button">Get Started →</button>
+      </header>
+
+      <main>
+        <div>
+          <h1>Ready to Start Your Farming Journey?</h1>
+          <p class="lead">Join thousands of farmers transforming their land with AI‑powered insights, layout planning, and satellite‑driven data.</p>
+          <button class="cta" id="start" type="button">Start Your Journey</button>
+        </div>
+      </main>
+
+      <footer>
+        <div> 2025 SasyaYojana. Made with for farmers.</div>
+      </footer>
+    </div>
+
+    <script>
+      // UTF‑8 safe, minimal JS to notify parent app when user proceeds
+      function notifyParent(){
+        try {
+          if (window.parent) {
+            window.parent.postMessage('get-started', '*');
+            window.parent.postMessage({ type: 'WELCOME_DONE' }, '*');
+          }
+        } catch {}
+      }
+
+      document.getElementById('startJourney')?.addEventListener('click', notifyParent);
+      document.getElementById('start')?.addEventListener('click', notifyParent);
+
+      // Additionally, allow developers to call window.__welcomeDone() from console
+      window.__welcomeDone = notifyParent;
+    </script>
+  </body>
+</html>
